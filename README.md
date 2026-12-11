@@ -83,15 +83,18 @@ Suggested screenshots:
 
 ## 🤖 AI and Development Tools Disclosure
 
-The following tools were used during development:
+The project was developed with assistance from:
 
-- **ChatGPT (OpenAI):** AI-assisted code generation, debugging, troubleshooting and development guidance.
+- **ChatGPT (OpenAI):** AI-assisted planning, code generation, debugging, and testing guidance.
 - **Visual Studio Code:** Code editing and project development.
-- **VS Code Live Server:** Local application testing.
-- **Chart.js:** Chart visualization library.
-- **Google Fonts:** Typography resources.
+- **Git:** Version control.
+- **GitHub:** Source-code hosting.
+- **GitHub Pages:** Website deployment.
+- **Chart.js:** Data visualization.
+- **Google Fonts:** Typography.
+- **VS Code Live Server:** Local development and testing.
 
-All tools and external libraries used in the final project should be disclosed in accordance with the IAIB submission guidelines.
+No app builders or additional AI coding assistants were used.
 
 ## 💾 Data Storage and Privacy
 
