@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>StudySprint — Study Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="StudySprint home">
+        <span class="brand-mark">S</span>
+        <span>Study<span class="brand-light">Sprint</span></span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Overview</a>
+      <a class="nav-link" id="nav-log-session" href="#log-session"><span>＋</span> Log a session</a>
+      <a class="nav-link" href="#history"><span>◷</span> Study history</a>
+      <a class="nav-link" href="#smart-alerts" id="nav-smart-alerts">
+  <span>♧</span> Smart Alerts
+  <span class="alert-dot" id="sidebar-alert-dot"></span>
+</a>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon">✦</span>
+          <strong>Small steps add up.</strong>
+          <p>Track your effort. Learn from your patterns.</p>
+        </div>
+        <span class="version">STUDYSPRINT · SCREENING BUILD</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today-label">YOUR LEARNING SPACE</p>
+          <h1>Overview<span class="heading-dot">.</span></h1>
+        </div>
+        <button class="primary-button top-add" id="top-add-button">＋ <span>Log session</span></button>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <h2>Make every session count.</h2>
+          <p>Here’s how your study week is shaping up.</p>
+        </div>
+        <div class="goal-control">
+          <label for="weekly-goal">WEEKLY TARGET</label>
+          <div class="goal-input-wrap"><input id="weekly-goal" type="number" min="1" max="168" value="25"><span>hours</span><button id="save-goal" aria-label="Save weekly target">✓</button></div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Study summary">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">STUDY TIME · LAST 7 DAYS</span><span class="stat-icon purple">◷</span></div>
+          <strong class="stat-value" id="weekly-hours">0h 0m</strong>
+          <span class="stat-foot">Total recorded study time</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">ACTIVE DAYS</span><span class="stat-icon blue">▦</span></div>
+          <strong class="stat-value" id="active-days">0<span class="stat-unit">/ 7</span></strong>
+          <span class="stat-foot">Days with a study session</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">SESSIONS LOGGED</span><span class="stat-icon green">✓</span></div>
+          <strong class="stat-value" id="session-count">0</strong>
+          <span class="stat-foot">Across the last seven days</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">LOWEST CONFIDENCE</span><span class="stat-icon amber">◎</span></div>
+          <strong class="stat-value stat-subject" id="weakest-subject">—</strong>
+          <span class="stat-foot" id="weakest-caption">Based on average confidence</span>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="dashboard">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR BREAKDOWN</p><h3>Study by subject</h3></div>
+            <span class="panel-tag">LAST 7 DAYS</span>
+          </div>
+          <div class="chart-wrap"><canvas id="subject-chart" aria-label="Study time by subject chart"></canvas><p class="empty-chart" id="empty-chart">Log a session to see your subject breakdown.</p></div>
+          <div class="chart-legend" id="chart-legend"></div>
+        </article>
+
+        <article class="panel goal-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">KEEP IT MOVING</p><h3>Weekly progress</h3></div>
+            <span class="goal-symbol">↗</span>
+          </div>
+          <div class="progress-number"><strong id="progress-percent">0%</strong><span id="progress-fraction">0h of 25h</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-meta"><span>0h</span><span id="goal-label">25h target</span></div>
+          <div class="goal-message" id="goal-message">Your next session moves you forward.</div>
+        </article>
+      </section>
+
+      <section class="panel alerts-panel" id="smart-alerts">
+        <div class="panel-heading">
+          <div><p class="eyebrow">PERSONALISED FEEDBACK</p><h3>Smart insights</h3></div>
+          <span class="live-indicator"><i></i> LIVE</span>
+        </div>
+        <div class="alerts-grid" id="alerts-container"></div>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading history-heading">
+          <div><p class="eyebrow">YOUR RECORD</p><h3>Study history</h3></div>
+          <button class="secondary-button" id="history-add-button">＋ Add entry</button>
+        </div>
+        <div class="filters">
+          <input id="search-input" type="search" placeholder="Search subject or notes…" aria-label="Search study history">
+          <select id="subject-filter" aria-label="Filter by subject"><option value="">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option><option>English</option><option>Computer Science</option><option>Other</option></select>
+          <div class="date-filters"><input id="date-from" type="date" aria-label="Start date"><span>to</span><input id="date-to" type="date" aria-label="End date"></div>
+          <button class="text-button" id="clear-filters">Clear</button>
+        </div>
+        <p class="filter-error" id="filter-error" role="alert"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>DATE</th><th>SUBJECT</th><th>TIME</th><th>CONFIDENCE</th><th>NOTE</th><th></th></tr></thead>
+            <tbody id="history-body"></tbody>
+          </table>
+          <div class="empty-history" id="empty-history"><span>◷</span><strong>No sessions yet</strong><p>Your logged sessions will appear here.</p></div>
+        </div>
+      </section>
+      <footer>StudySprint <span>·</span> Your data stays in this browser.</footer>
+    </main>
+  </div>
+
+  <dialog id="session-dialog" class="session-dialog">
+    <form id="session-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">STUDY LOG</p><h2 id="dialog-title">Add a session</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="entry-id">
+      <label for="session-date">Date</label>
+      <input id="session-date" type="date" required>
+      <label for="session-subject">Subject</label>
+      <select id="session-subject" required>
+        <option value="">Choose a subject</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option><option>English</option><option>Computer Science</option><option>Other</option>
+      </select>
+      <label for="session-minutes">Minutes studied</label>
+      <input id="session-minutes" type="number" min="1" max="1440" step="1" placeholder="e.g. 60" required>
+      <label for="session-confidence">Confidence after studying <span class="label-hint">1 = low · 5 = high</span></label>
+      <select id="session-confidence" required><option value="">Choose a rating</option><option value="1">1 — Need significant revision</option><option value="2">2 — Not confident yet</option><option value="3">3 — Getting there</option><option value="4">4 — Confident</option><option value="5">5 — Very confident</option></select>
+      <label for="session-note">Note <span class="label-hint">Optional</span></label>
+      <input id="session-note" type="text" maxlength="100" placeholder="e.g. Electrostatics — numericals">
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-dialog">Cancel</button><button type="submit" class="primary-button">Save session</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
